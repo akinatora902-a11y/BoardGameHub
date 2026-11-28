@@ -7,11 +7,11 @@ namespace BoardGameHub.Core.Contracts
     public interface IShopServices
     {
         Task<IEnumerable<ShopIndexResponse>> ShopIndexAsync();
-        Task<CreateShopResponse> CrateShopAsync(CreateShopRequest response);
-        Task<CreateShopRequest> CreateShopFormAsync();
-        Task <bool> DeleteShopFormAsync(Guid? Id);
-        Task<EditShopResponse> EditShopFormAsync(Guid? id); 
-        Task<bool> EditShopRequestAsync(EditShopRequest request);
+        Task<CreateShopResponse> CrateShopAsync(CreateShopRequest response, bool isAdmin, bool isShop);
+        Task<CreateShopRequest> CreateShopFormAsync(bool isAdmin, bool isShop);
+        Task <bool> DeleteShopFormAsync(Guid? Id, string userId, bool isAdmin);
+        Task<EditShopResponse> EditShopFormAsync(Guid? id, string userId, bool isAdmin); 
+        Task<bool> EditShopRequestAsync(EditShopRequest request, string userId, bool isAdmin);
         Task <ShopDetailResponse> DetailAsync(Guid? id);
         Task <SearchRequest> SearchAsync (SearchRequest request);
     }

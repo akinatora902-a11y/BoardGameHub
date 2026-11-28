@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Azure.Core;
 using BoardGameHub.Common.Entity.Const;
 using BoardGameHub.Core.Contracts;
 using BoardGameHub.Core.DTOs.Shop.Request;
@@ -13,8 +14,12 @@ namespace BoardGameHub.Core.Services
 {
     public class ShopServices(BoardGameHubDbContext dbContext, IMapper mapper, ITournamentServices tournamentServices) : IShopServices
     {
-        public async Task<CreateShopResponse> CrateShopAsync(CreateShopRequest response)
+        public async Task<CreateShopResponse> CrateShopAsync(CreateShopRequest response, bool isAdmin, bool isShop)
         {
+            if (!isAdmin && !isShop)
+            {
+                throw new ArgumentException("Only Admin or Shop users can access the shop creation form.");
+            }
 
             if (response == null)
             {
@@ -47,15 +52,29 @@ namespace BoardGameHub.Core.Services
             }
             
         }
-        public async Task<CreateShopRequest> CreateShopFormAsync()
+        public async Task<CreateShopRequest> CreateShopFormAsync(bool isAdmin, bool isShop)
         {
+            if (!isAdmin && !isShop)
+            {
+                throw new ArgumentException("Only Admin or Shop users can access the shop creation form.");
+            }
             var shopForm = new CreateShopRequest();
 
             return shopForm;
         }
-        public async Task<bool> DeleteShopFormAsync(Guid? Id)
+        public async Task<bool> DeleteShopFormAsync(Guid? Id, string userId, bool isAdmin)
         {
+
             if (Id == Guid.Empty)
+            {
+                return false;
+            }
+            var ownerID = await dbContext.Shop
+                .Where(s => s.Id == Id)
+                .Select(ownerID => ownerID.OwnerId)
+                .FirstOrDefaultAsync();
+
+            if (!isAdmin && ownerID != userId)
             {
                 return false;
             }
@@ -98,12 +117,22 @@ namespace BoardGameHub.Core.Services
             return shop;
                 
         }
-        public async Task<EditShopResponse> EditShopFormAsync(Guid? id)
+        public async Task<EditShopResponse> EditShopFormAsync(Guid? id, string userId, bool isAdmin)
         {
+            var ownerID = await dbContext.Shop
+                .Where(s => s.Id == id)
+                .Select(ownerID => ownerID.OwnerId)
+                .FirstOrDefaultAsync();
+
+            if (!isAdmin && ownerID != userId)
+            {
+                throw new UnauthorizedAccessException("You do not own this shop.");
+            }
+
             var shopExist = await dbContext.Shop.FindAsync(id);
             if (shopExist == null)
             {
-                throw new ArgumentException("");
+                throw new ArgumentException($"Shop with ID '{id}' was not found.");
             }
 
            var shop = await dbContext.Shop
@@ -114,8 +143,19 @@ namespace BoardGameHub.Core.Services
 
             return shop;
         }
-        public async Task<bool> EditShopRequestAsync(EditShopRequest request)
+        public async Task<bool> EditShopRequestAsync(EditShopRequest request, string userId, bool isAdmin)
         {
+            var ownerID = await dbContext.Shop
+                .Where(s => s.Id == request.Id)
+                .Select(ownerID => ownerID.OwnerId)
+                .FirstOrDefaultAsync();
+
+            if (!isAdmin && ownerID != userId) 
+            {
+                throw new UnauthorizedAccessException("You do not own this shop.");
+            }
+               
+            
             var shop = await dbContext.Shop.FindAsync(request.Id);
 
             if (shop == null)
@@ -129,7 +169,6 @@ namespace BoardGameHub.Core.Services
 
             return true;
         }
-
         public async Task<SearchRequest> SearchAsync(SearchRequest request)
         {
             var search = dbContext.Shop
@@ -147,7 +186,6 @@ namespace BoardGameHub.Core.Services
 
             return searchShop;
         }
-
         public async Task<IEnumerable<ShopIndexResponse>> ShopIndexAsync()
         {
             var allShops = await dbContext.Shop
