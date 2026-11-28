@@ -28,6 +28,8 @@ namespace BoardGameHub.Controllers
         [Route("Home/Error")]
         [Route("Home/Error/{statusCode}")]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+
+        [AllowAnonymous]
         public IActionResult Error(int statusCode = 0)
         {
 

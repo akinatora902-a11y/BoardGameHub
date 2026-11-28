@@ -22,20 +22,41 @@ namespace BoardGameHub.Controllers
         [Authorize(Roles = "Admin,Shop")]
         public async Task<IActionResult> Create()
         {
-            var shopFormRespons = await shopServices.CreateShopFormAsync(isAdmin, isShop);
-            var shopForm = mapper.Map<CreateShop>(shopFormRespons);
+            try
+            {
+                var shopFormRespons = await shopServices.CreateShopFormAsync(isAdmin, isShop);
+                var shopForm = mapper.Map<CreateShop>(shopFormRespons);
 
-            return View(shopForm);
+                return View(shopForm);
+            }
+            catch (ArgumentException) 
+            {
+                return BadRequest();
+            }
+            
         }
 
         [HttpPost]
         [Authorize(Roles = "Admin,Shop")]
         public async Task<IActionResult> Create([FromForm] CreateShopRequest response)
         {
-            var shopFormReques = await shopServices.CrateShopAsync(response, isAdmin, isShop);
-            var newShop = mapper.Map<CreateShop>(shopFormReques);
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    return View(response);
+                }
 
-            return RedirectToAction("Index", "Shop");
+                var shopFormReques = await shopServices.CrateShopAsync(response, isAdmin, isShop, GetUserId());
+                var newShop = mapper.Map<CreateShop>(shopFormReques);
+
+                return RedirectToAction("Index", "Shop");
+            }
+            catch (ArgumentException)
+            {
+                return BadRequest();
+            }
+            
         }
 
         [HttpPost]
@@ -44,9 +65,9 @@ namespace BoardGameHub.Controllers
         {
             var shopForDelete = await shopServices.DeleteShopFormAsync(id, GetUserId(), isAdmin);
 
-            if (shopForDelete == false) 
+            if (!shopForDelete) 
             {
-                return BadRequest();
+                return NotFound();
             }
 
             return RedirectToAction("Index", "Shop");
@@ -56,10 +77,18 @@ namespace BoardGameHub.Controllers
         [Authorize(Roles = "Admin,Shop")]
         public async Task<IActionResult> Edit([FromRoute] Guid? id)
         {
-            var shopFormReques = await shopServices.EditShopFormAsync(id, GetUserId(), isAdmin);
-            var shopForEdit = mapper.Map<EditShop> (shopFormReques);
+            try
+            {
+                var shopFormReques = await shopServices.EditShopFormAsync(id, GetUserId(), isAdmin);
+                var shopForEdit = mapper.Map<EditShop>(shopFormReques);
 
-            return View(shopForEdit);
+                return View(shopForEdit);
+            }
+            catch(ArgumentException)
+            {
+                return BadRequest();
+            }
+           
         }
 
         [HttpPost]
@@ -74,7 +103,10 @@ namespace BoardGameHub.Controllers
             var request = mapper.Map<EditShopRequest>(model);
             var result = await shopServices.EditShopRequestAsync(request, GetUserId(), isAdmin);
 
-            if (!result) return NotFound();
+            if (!result) 
+            { 
+                return NotFound(); 
+            } 
 
             return RedirectToAction(nameof(Index));
         }
@@ -85,6 +117,7 @@ namespace BoardGameHub.Controllers
         {
             var shopDetailResponse = await shopServices.DetailAsync(id);
             var shopDetail = mapper.Map<ShopDetail>(shopDetailResponse);
+
             
             return View(shopDetail);
         }

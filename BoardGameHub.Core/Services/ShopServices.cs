@@ -14,7 +14,7 @@ namespace BoardGameHub.Core.Services
 {
     public class ShopServices(BoardGameHubDbContext dbContext, IMapper mapper, ITournamentServices tournamentServices) : IShopServices
     {
-        public async Task<CreateShopResponse> CrateShopAsync(CreateShopRequest response, bool isAdmin, bool isShop)
+        public async Task<CreateShopResponse> CrateShopAsync(CreateShopRequest response, bool isAdmin, bool isShop, string userId)
         {
             if (!isAdmin && !isShop)
             {
@@ -37,6 +37,7 @@ namespace BoardGameHub.Core.Services
             }
 
             var newShop = mapper.Map<Shop>(response);
+            newShop.OwnerId = userId;
 
             try
             {
