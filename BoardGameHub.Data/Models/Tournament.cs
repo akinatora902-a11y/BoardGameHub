@@ -25,6 +25,10 @@ namespace BoardGameHub.Data.Models
         public int MaxParticipants { get; set; }
 
         [Required]
+        [Comment("Current number of registered participants.")]
+        public int CurrentParticipants { get; set; }
+
+        [Required]
         [Comment("Tournament Description.")]
         [MaxLength(TournamentDescriptionMaxLen, ErrorMessage = "Tournament description cannot exceed 500 characters.")]
         public string Description { get; set; } = null!;

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BoardGameHub.Data.Migrations
 {
     [DbContext(typeof(BoardGameHubDbContext))]
-    [Migration("20261127164051_EditShopOwnerIdSeed")]
-    partial class EditShopOwnerIdSeed
+    [Migration("20261129152255_AddCurrentParticipantsToTournament")]
+    partial class AddCurrentParticipantsToTournament
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -217,6 +217,10 @@ namespace BoardGameHub.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("CurrentParticipants")
+                        .HasColumnType("int")
+                        .HasComment("Current number of registered participants.");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(500)
@@ -264,6 +268,7 @@ namespace BoardGameHub.Data.Migrations
                         new
                         {
                             Id = new Guid("d0000000-0000-0000-0000-000000000001"),
+                            CurrentParticipants = 0,
                             Description = "Friendly Catan tournament with prizes for the top three players.",
                             GameId = new Guid("a0000000-0000-0000-0000-000000000001"),
                             MaxParticipants = 16,
@@ -275,6 +280,7 @@ namespace BoardGameHub.Data.Migrations
                         new
                         {
                             Id = new Guid("d0000000-0000-0000-0000-000000000002"),
+                            CurrentParticipants = 0,
                             Description = "Open Carcassonne tournament for all skill levels.",
                             GameId = new Guid("a0000000-0000-0000-0000-000000000002"),
                             MaxParticipants = 20,
@@ -286,6 +292,7 @@ namespace BoardGameHub.Data.Migrations
                         new
                         {
                             Id = new Guid("d0000000-0000-0000-0000-000000000003"),
+                            CurrentParticipants = 0,
                             Description = "Team-based Codenames evening, come with friends or find a team.",
                             GameId = new Guid("a0000000-0000-0000-0000-000000000003"),
                             MaxParticipants = 24,
@@ -297,6 +304,7 @@ namespace BoardGameHub.Data.Migrations
                         new
                         {
                             Id = new Guid("d0000000-0000-0000-0000-000000000004"),
+                            CurrentParticipants = 0,
                             Description = "Cooperative challenge, teams compete for the fastest cure.",
                             GameId = new Guid("a0000000-0000-0000-0000-000000000005"),
                             MaxParticipants = 12,

@@ -77,17 +77,11 @@
                                 <td class="text-end">
                                     @if (tournament.Status)
                                     {
-                                        <form asp-controller="Tournament"
-                                              asp-action="Join"
-                                              asp-route-id="@tournament.Id"
-                                              method="post"
-                                              class="d-inline">
-
-                                            <button type="submit"
-                                                    class="btn btn-sm btn-join-tournament">
-                                                Join Tournament
-                                            </button>
-                                        </form>
+                                        <button type="button"
+                                                class="btn btn-sm btn-join-tournament"
+                                                data-tournament-id="@tournament.Id">
+                                            Join Tournament
+                                        </button>
                                     }
                                     else
                                     {

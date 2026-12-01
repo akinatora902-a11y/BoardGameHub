@@ -20,6 +20,8 @@ namespace BoardGameHub.Extensions
             services.AddMvc(options =>
                 options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 
+            services.AddAntiforgery(options => options.HeaderName = "RequestVerificationToken");
+
             return services;
         }
         public static IServiceCollection AddApplicationDbContext(this IServiceCollection services, IConfiguration configuration)

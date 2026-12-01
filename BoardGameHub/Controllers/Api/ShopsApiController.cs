@@ -7,7 +7,7 @@ namespace BoardGameHub.Controllers.Api
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ShopsApiController(IShopServices shopServices) : ControllerBase
+    public class ShopsApiController(IShopServices shopServices) : BaseController
     {
         [HttpGet("search")]
         public async Task<IActionResult> Search([FromQuery] SearchRequest request)

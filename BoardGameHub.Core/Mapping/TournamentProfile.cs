@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using BoardGameHub.Core.DTOs.Tournament.Request;
 using BoardGameHub.Core.DTOs.Tournament.Response;
 using BoardGameHub.Data.Models;
 
@@ -10,6 +11,8 @@ namespace BoardGameHub.Core.Mapping
         public TournamentProfile() 
         {
             CreateMap<Tournament, TournamentIndexResponse>();
+            CreateMap<Tournament, FindTournament>();
+            CreateMap<TournamentRegistrationRequest, TournamentRegistration>();
         }
     }
 }
