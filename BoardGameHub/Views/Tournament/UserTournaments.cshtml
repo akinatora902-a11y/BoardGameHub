@@ -39,14 +39,27 @@ else
                         </td>
                         <td>@t.RegistrationDate.ToString("dd MMM yyyy", System.Globalization.CultureInfo.InvariantCulture)</td>
                         <td class="text-end">
+                            <a asp-controller="Tournament"
+                               asp-action="Details"
+                               asp-route-id="@t.TournamentId"
+                               class="btn btn-sm btn-outline-info me-1">
+                                Details
+                            </a>
+
                             @if (t.TournamentStartDateAndTime > DateTime.Now)
                             {
-                                <button type="button"
-                                        class="btn btn-sm btn-outline-danger btn-leave-tournament"
-                                        data-tournament-id="@t.TournamentId"
-                                        data-title="@t.TournamentTitle">
-                                    Leave
-                                </button>
+                                <form asp-controller="Tournament"
+                                      asp-action="Leave"
+                                      asp-route-tournamentId="@t.TournamentId"
+                                      method="post"
+                                      class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Are you sure you want to leave? @t.TournamentTitle?');">
+                                        Leave
+                                    </button>
+                                </form>
                             }
                             else
                             {

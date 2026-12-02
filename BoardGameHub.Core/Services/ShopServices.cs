@@ -95,7 +95,7 @@ namespace BoardGameHub.Core.Services
                 await dbContext.SaveChangesAsync();
                 return true;
             }
-            catch (ArgumentException ex) 
+            catch (DbUpdateException) 
             {
                 return false;
             }

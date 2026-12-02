@@ -12,6 +12,34 @@ namespace BoardGameHub.Core.Services
 {
     public class TournamentServices(BoardGameHubDbContext dbContext, IMapper mapper) : ITournamentServices
     {
+        public async Task<bool> LeaveTournamentAsync(Guid tournamentId, string userId)
+        {
+            if (string.IsNullOrWhiteSpace(userId) || tournamentId == Guid.Empty)
+            {
+                return false;
+            }
+
+            var result = await dbContext.TournamentRegistration
+                .Where(r => tournamentId == r.TournamentId &&  userId == r.UserId)
+                .FirstOrDefaultAsync();
+
+            if (result == null) 
+            {
+                return false;
+            }
+
+            try
+            {
+                dbContext.TournamentRegistration.Remove(result);
+                await dbContext.SaveChangesAsync();
+                return true;
+            }
+            catch (DbUpdateException) 
+            {
+                return false;
+            }
+        }
+
         public async Task<TournamentRegistrationRequest> TournamentRegistration(string userId, Guid tournamentId)
         {
             if (userId == null || tournamentId == Guid.Empty)
@@ -93,10 +121,7 @@ namespace BoardGameHub.Core.Services
                 .OrderBy(r => r.Tournament.StartDateAndTime)
                 .ProjectTo<UserTournamentResponse>(mapper.ConfigurationProvider)
                 .ToArrayAsync();
-            if (!result.Any())
-            {
-                throw new ArgumentException("No tournament registrations were found for the specified user.");
-            }
+            
             
             return result;
         }

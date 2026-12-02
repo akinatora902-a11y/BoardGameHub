@@ -23,5 +23,19 @@ namespace BoardGameHub.Controllers
 
             return View(allUserTournametViewModel);
         }
+
+        public async Task<IActionResult> Leave (Guid tournamentId)
+        {
+            var userId = GetUserId();
+
+            var tournametForLeave = await tournamentServices.LeaveTournamentAsync(tournamentId, userId);
+
+            if (!tournametForLeave)
+            {
+                return NotFound();
+            }
+
+            return RedirectToAction("UserTournaments", "Tournament");
+        }
     }
 }
