@@ -30,21 +30,21 @@ else
                 @foreach (var t in Model)
                 {
                     <tr id="registration-@t.TournamentId">
-                        <td class="fw-semibold">@t.Title</td>
-                        <td>@t.StartDateAndTime.ToString("dd MMM yyyy, HH:mm", System.Globalization.CultureInfo.InvariantCulture)</td>
+                        <td class="fw-semibold">@t.TournamentTitle</td>
+                        <td>@t.TournamentStartDateAndTime.ToString("dd MMM yyyy, HH:mm", System.Globalization.CultureInfo.InvariantCulture)</td>
                         <td>
-                            <span class="badge @(t.Status ? "bg-success" : "bg-secondary")">
-                                @(t.Status ? "Active" : "Closed")
+                            <span class="badge @(t.TournamentStatus ? "bg-success" : "bg-secondary")">
+                                @(t.TournamentStatus ? "Active" : "Closed")
                             </span>
                         </td>
                         <td>@t.RegistrationDate.ToString("dd MMM yyyy", System.Globalization.CultureInfo.InvariantCulture)</td>
                         <td class="text-end">
-                            @if (t.StartDateAndTime > DateTime.Now)
+                            @if (t.TournamentStartDateAndTime > DateTime.Now)
                             {
                                 <button type="button"
                                         class="btn btn-sm btn-outline-danger btn-leave-tournament"
                                         data-tournament-id="@t.TournamentId"
-                                        data-title="@t.Title">
+                                        data-title="@t.TournamentTitle">
                                     Leave
                                 </button>
                             }

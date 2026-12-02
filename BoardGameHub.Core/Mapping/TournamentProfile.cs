@@ -8,12 +8,12 @@ namespace BoardGameHub.Core.Mapping
 {
     public class TournamentProfile : Profile
     {
-        public TournamentProfile() 
+        public TournamentProfile()
         {
             CreateMap<Tournament, TournamentIndexResponse>();
             CreateMap<Tournament, FindTournament>();
             CreateMap<TournamentRegistrationRequest, TournamentRegistration>();
             CreateMap<TournamentRegistration, UserTournamentResponse>();
-        }
+        }  
     }
 }
