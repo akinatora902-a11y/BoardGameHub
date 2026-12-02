@@ -1,0 +1,61 @@
+﻿@model IEnumerable<BoardGameHub.ViewModel.TournamentModels.UserTournament>
+
+@{
+    ViewData["Title"] = "My tournaments";
+}
+
+<h1 class="h3 mb-4">@ViewData["Title"]</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        You have not joined any tournaments yet.
+        <a asp-controller="Shop" asp-action="Index" class="alert-link">Browse stores</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Starts</th>
+                    <th>Status</th>
+                    <th>Joined on</th>
+                    <th class="text-end">Store</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model)
+                {
+                    <tr id="registration-@t.TournamentId">
+                        <td class="fw-semibold">@t.Title</td>
+                        <td>@t.StartDateAndTime.ToString("dd MMM yyyy, HH:mm", System.Globalization.CultureInfo.InvariantCulture)</td>
+                        <td>
+                            <span class="badge @(t.Status ? "bg-success" : "bg-secondary")">
+                                @(t.Status ? "Active" : "Closed")
+                            </span>
+                        </td>
+                        <td>@t.RegistrationDate.ToString("dd MMM yyyy", System.Globalization.CultureInfo.InvariantCulture)</td>
+                        <td class="text-end">
+                            @if (t.StartDateAndTime > DateTime.Now)
+                            {
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-danger btn-leave-tournament"
+                                        data-tournament-id="@t.TournamentId"
+                                        data-title="@t.Title">
+                                    Leave
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-secondary" disabled>Started</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

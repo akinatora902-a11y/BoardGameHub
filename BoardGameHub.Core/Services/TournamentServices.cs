@@ -80,5 +80,25 @@ namespace BoardGameHub.Core.Services
 
             return allTournament;
         }
+
+        public async Task<IEnumerable<UserTournamentResponse>> UserTournamentAsync(string userId)
+        {
+            if (string.IsNullOrEmpty(userId))
+            {
+                throw new ArgumentNullException("User ID cannot be null or empty.");
+            }
+
+            var result = await dbContext.TournamentRegistration
+                .Where(u => u.UserId == userId)
+                .OrderBy(r => r.Tournament.StartDateAndTime)
+                .ProjectTo<UserTournamentResponse>(mapper.ConfigurationProvider)
+                .ToArrayAsync();
+            if (!result.Any())
+            {
+                throw new ArgumentException("No tournament registrations were found for the specified user.");
+            }
+            
+            return result;
+        }
     }
 }

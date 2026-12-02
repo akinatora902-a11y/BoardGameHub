@@ -9,6 +9,7 @@ namespace BoardGameHub.Mapping
         public TournamentWebProfile() 
         {
             CreateMap<TournamentIndexResponse, TournamentIndex>();
+            CreateMap<UserTournamentResponse, UserTournament>();
         }
     }
 }
