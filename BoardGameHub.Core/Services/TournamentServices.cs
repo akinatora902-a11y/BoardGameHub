@@ -30,6 +30,13 @@ namespace BoardGameHub.Core.Services
 
             try
             {
+                var tournament = await dbContext.Tournament.FindAsync(tournamentId);
+
+                if (tournament != null && tournament.CurrentParticipants > 0)
+                {
+                    tournament.CurrentParticipants--;
+                }
+
                 dbContext.TournamentRegistration.Remove(result);
                 await dbContext.SaveChangesAsync();
                 return true;
@@ -49,8 +56,17 @@ namespace BoardGameHub.Core.Services
 
             var tournament = await dbContext.Tournament
                 .Where(t => t.Id == tournamentId)
-                .ProjectTo<FindTournament>(mapper.ConfigurationProvider)
+                .ProjectTo<FindTournamentRequest>(mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
+            if (tournament == null)
+            {
+                throw new ArgumentException("Tournament not found.");
+            }
+
+            if (!tournament.Status)
+            {
+                throw new ArgumentException("Registration for this tournament is closed.");
+            }
 
             if (tournament.CurrentParticipants >= tournament.MaxParticipants)
             {
@@ -62,11 +78,11 @@ namespace BoardGameHub.Core.Services
             }
 
             bool isRegistraed = await dbContext.TournamentRegistration
-                .AnyAsync(u => userId == u.UserId);
+                .AnyAsync(u => u.UserId == userId && u.TournamentId == tournamentId);
 
             if (isRegistraed) 
             {
-                throw new ArgumentException("This user has already started.");
+                throw new ArgumentException("You are already registered for this tournament.");
             }
 
 

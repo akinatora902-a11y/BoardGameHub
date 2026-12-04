@@ -9,6 +9,7 @@ namespace BoardGameHub.Controllers
     [Authorize(Roles = "Admin")]
     public class AdminController(IAdminServices adminServices, IMapper mapper) : BaseController
     {
+        [HttpGet]
         public async Task<IActionResult> Index() 
         {
             var allShopsResponse = await adminServices.Index();
@@ -16,6 +17,19 @@ namespace BoardGameHub.Controllers
 
 
             return View(allShopsViewModel);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Approve(Guid id)
+        {
+            var approved = await adminServices.ApproveShopAsync(id);
+
+            if (!approved)
+            {
+                return NotFound();
+            }
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }

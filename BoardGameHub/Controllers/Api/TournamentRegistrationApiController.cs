@@ -11,11 +11,17 @@ namespace BoardGameHub.Controllers.Api
         [HttpPost("{tournamentId:guid}")]
         public async Task<IActionResult> Join([FromRoute] Guid tournamentId)
         {
-            var userId = GetUserId();
+            try
+            {
+                var userId = GetUserId();
+                var result = await tournamentServices.TournamentRegistration(userId!, tournamentId);
 
-            var result = await tournamentServices.TournamentRegistration(userId, tournamentId);
-            
-            return Ok(result);
+                return Ok(result);
+            }
+            catch (ArgumentException ex)
+            {
+                throw new ArgumentException("An error occurred while registering for the tournament.", ex);
+            }
         }
     }
 }
