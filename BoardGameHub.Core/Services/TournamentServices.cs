@@ -12,6 +12,33 @@ namespace BoardGameHub.Core.Services
 {
     public class TournamentServices(BoardGameHubDbContext dbContext, IMapper mapper) : ITournamentServices
     {
+        public async Task<TournamentDetailsResponse?> DetailsAsync(Guid id, string userId)
+        {
+            if(id == Guid.Empty)
+    {
+                return null;
+            }
+
+            var tournament = await dbContext.Tournament
+                .AsNoTracking()
+                .Where(t => t.Id == id)
+                .ProjectTo<TournamentDetailsResponse>(mapper.ConfigurationProvider)
+                .FirstOrDefaultAsync();
+
+            if (tournament == null)
+            {
+                return null;
+            }
+
+            if (!string.IsNullOrWhiteSpace(userId))
+            {
+                tournament.IsUserRegistered = await dbContext.TournamentRegistration
+                    .AnyAsync(r => r.TournamentId == id && r.UserId == userId);
+            }
+
+            return tournament;
+        }
+
         public async Task<bool> LeaveTournamentAsync(Guid tournamentId, string userId)
         {
             if (string.IsNullOrWhiteSpace(userId) || tournamentId == Guid.Empty)
@@ -55,6 +82,7 @@ namespace BoardGameHub.Core.Services
             }
 
             var tournament = await dbContext.Tournament
+                .AsNoTracking()
                 .Where(t => t.Id == tournamentId)
                 .ProjectTo<FindTournamentRequest>(mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
@@ -78,6 +106,7 @@ namespace BoardGameHub.Core.Services
             }
 
             bool isRegistraed = await dbContext.TournamentRegistration
+                .AsNoTracking()
                 .AnyAsync(u => u.UserId == userId && u.TournamentId == tournamentId);
 
             if (isRegistraed) 
@@ -118,6 +147,7 @@ namespace BoardGameHub.Core.Services
                 throw new ArgumentNullException(nameof(id));
 
             var allTournament = await dbContext.Tournament
+                .AsNoTracking()
                 .Where(t => t.ShopId == id)
                 .ProjectTo<TournamentIndexResponse>(mapper.ConfigurationProvider)
                 .ToArrayAsync();
@@ -133,6 +163,7 @@ namespace BoardGameHub.Core.Services
             }
 
             var result = await dbContext.TournamentRegistration
+                .AsNoTracking()
                 .Where(u => u.UserId == userId)
                 .OrderBy(r => r.Tournament.StartDateAndTime)
                 .ProjectTo<UserTournamentResponse>(mapper.ConfigurationProvider)

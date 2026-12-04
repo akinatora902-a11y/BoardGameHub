@@ -40,5 +40,21 @@ namespace BoardGameHub.Controllers
 
             return RedirectToAction("UserTournaments", "Tournament");
         }
+
+        [HttpGet]
+        [Authorize(Roles = "Admin,User")]
+        public async Task<IActionResult> Details(Guid id)
+        {
+            var userId = GetUserId();
+            var response = await tournamentServices.DetailsAsync(id, userId);
+
+            if (response == null)
+            {
+                return NotFound();
+            }
+
+            var model = mapper.Map<TournamentDetails>(response);
+            return View(model);
+        }
     }
 }

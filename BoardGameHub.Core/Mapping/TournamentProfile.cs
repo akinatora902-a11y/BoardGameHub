@@ -14,6 +14,7 @@ namespace BoardGameHub.Core.Mapping
             CreateMap<Tournament, FindTournamentRequest>();
             CreateMap<TournamentRegistrationRequest, TournamentRegistration>();
             CreateMap<TournamentRegistration, UserTournamentResponse>();
+            CreateMap<Tournament, TournamentDetailsResponse>();
         }  
     }
 }
