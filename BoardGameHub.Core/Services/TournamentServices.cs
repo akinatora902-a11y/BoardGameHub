@@ -261,5 +261,38 @@ namespace BoardGameHub.Core.Services
 
             return result;
         }
+
+        public async Task<Guid> DeleteTournamentAsync(Guid tournamentId, string userId)
+        {
+            if (tournamentId == Guid.Empty)
+            {
+                throw new KeyNotFoundException();
+            }
+
+            var tournament = await dbContext.Tournament
+                .Include(t => t.Shop)
+                .FirstOrDefaultAsync(t => t.Id == tournamentId);
+
+            if (tournament == null)
+            {
+                throw new KeyNotFoundException();
+            }
+
+            if (tournament.Shop.OwnerId != userId)
+            {
+                throw new UnauthorizedAccessException();
+            }
+
+            var shopId = tournament.ShopId;
+
+            var registrations = dbContext.TournamentRegistration
+                .Where(r => r.TournamentId == tournamentId);
+
+            dbContext.TournamentRegistration.RemoveRange(registrations);
+            dbContext.Tournament.Remove(tournament);
+            await dbContext.SaveChangesAsync();
+
+            return shopId;
+        }
     }
 }

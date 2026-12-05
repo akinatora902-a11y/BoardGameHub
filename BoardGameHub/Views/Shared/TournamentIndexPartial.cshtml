@@ -1,6 +1,11 @@
 ﻿@using System.Globalization
 @model IEnumerable<BoardGameHub.ViewModel.TournamentModels.TournamentIndex>
 
+@{
+    var isOwner = ViewData["IsOwner"] is true;
+    var isUser = User.IsInRole("User");
+}
+
 <section class="mt-4 tournaments-dark-section">
     <div class="d-flex justify-content-between align-items-center mb-3 tournaments-header">
         <h4 class="mb-0 tournaments-title">
@@ -32,7 +37,10 @@
                             <th scope="col">Starts</th>
                             <th scope="col">Status</th>
                             <th scope="col" class="text-end">Details</th>
-                            <th scope="col" class="text-end">Actions</th>
+                            @if (isOwner || isUser)
+                            {
+                                <th scope="col" class="text-end">Actions</th>
+                            }
                         </tr>
                     </thead>
 
@@ -73,24 +81,43 @@
                                         View details &rarr;
                                     </a>
                                 </td>
-                                <td class="text-end">
-                                    @if (tournament.Status)
-                                    {
-                                        <button type="button"
-                                                class="btn btn-sm btn-join-tournament"
-                                                data-tournament-id="@tournament.Id">
-                                            Join Tournament
-                                        </button>
-                                    }
-                                    else
-                                    {
-                                        <button type="button"
-                                                class="btn btn-sm btn-outline-secondary"
-                                                disabled>
-                                            Registration Closed
-                                        </button>
-                                    }
-                                </td>
+
+                                @if (isOwner)
+                                {
+                                    <td class="text-end">
+                                        <form asp-controller="ShopTournament"
+                                              asp-action="Delete"
+                                              asp-route-id="@tournament.Id"
+                                              method="post"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Delete this tournament?');">
+                                            <button type="submit" class="btn btn-sm btn-danger">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </td>
+                                }
+                                else if (isUser)
+                                {
+                                    <td class="text-end">
+                                        @if (tournament.Status)
+                                        {
+                                            <button type="button"
+                                                    class="btn btn-sm btn-join-tournament"
+                                                    data-tournament-id="@tournament.Id">
+                                                Join Tournament
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button type="button"
+                                                    class="btn btn-sm btn-outline-secondary"
+                                                    disabled>
+                                                Registration Closed
+                                            </button>
+                                        }
+                                    </td>
+                                }
                             </tr>
                         }
                     </tbody>

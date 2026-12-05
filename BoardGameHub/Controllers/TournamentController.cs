@@ -9,7 +9,6 @@ namespace BoardGameHub.Controllers
     public class TournamentController(ITournamentServices tournamentServices, IMapper mapper) : BaseController
     {
         [HttpGet]
-        [Authorize(Roles = "Admin,User")]
         public async Task<IActionResult> UserTournaments() 
         {
             var userId = GetUserId();
@@ -26,7 +25,6 @@ namespace BoardGameHub.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin,User")]
         public async Task<IActionResult> Leave (Guid tournamentId)
         {
             var userId = GetUserId();
@@ -42,7 +40,6 @@ namespace BoardGameHub.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Admin,User")]
         public async Task<IActionResult> Details(Guid id)
         {
             var userId = GetUserId();
@@ -56,5 +53,6 @@ namespace BoardGameHub.Controllers
             var model = mapper.Map<TournamentDetails>(response);
             return View(model);
         }
+
     }
 }

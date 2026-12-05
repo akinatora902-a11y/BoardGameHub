@@ -53,5 +53,25 @@ namespace BoardGameHub.Controllers
 
             return View(model);
         }
+
+        [HttpPost]
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            try
+            {
+                var shopId = await shopTournamentServices.DeleteTournamentAsync(id, GetUserId()!);
+
+                TempData["Success"] = "Tournament deleted.";
+                return RedirectToAction("Details", "Shop", new { id = shopId });
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Forbid();
+            }
+        }
     }
 }
