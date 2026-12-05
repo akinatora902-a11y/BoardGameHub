@@ -7,5 +7,7 @@
         public const int applicationConstMinimumLength = 1;
         public const int shopNameMaxLen = 100;
         public const int shopOwnerMaxLen = 100;
+        public const int TournamentTitleMaxLen = 100;
+        public const int TournamentDescriptionMaxLen = 1000;
     }
 }

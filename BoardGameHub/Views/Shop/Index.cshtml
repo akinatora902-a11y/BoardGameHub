@@ -5,7 +5,8 @@
     ViewData["Title"] = "Stores";
 
     var isAdmin = User.IsInRole("Admin");
-    var canEdit = isAdmin || User.IsInRole("Shop");
+    var isShop = User.IsInRole("Shop");
+    var canEdit = isAdmin || isShop;
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4 pb-2"
@@ -61,7 +62,7 @@
                         @shop.Name
                     </h5>
 
-                    <div class="d-flex gap-2 mt-auto pt-2">
+                    <div class="d-flex gap-2 mt-auto pt-2 flex-wrap">
                         <a asp-action="Details" asp-route-id="@shop.Id"
                            class="btn btn-outline-primary flex-fill">
                             More information
@@ -72,6 +73,13 @@
                             <a asp-action="Edit" asp-route-id="@shop.Id"
                                class="btn btn-outline-secondary px-3">
                                 Edit
+                            </a>
+
+                            <a asp-controller="ShopTournament"
+                               asp-action="Create"
+                               asp-route-shopId="@shop.Id"
+                               class="btn btn-outline-success px-3">
+                                + Tournament
                             </a>
                         }
                     </div>

@@ -10,5 +10,7 @@ namespace BoardGameHub.Core.Contracts
         Task<IEnumerable<UserTournamentResponse>> UserTournamentAsync(string userId);
         Task<bool> LeaveTournamentAsync(Guid tournamentId, string userId);
         Task<TournamentDetailsResponse?> DetailsAsync(Guid id, string userId);
+        Task<CreateTournamentFormResponse> CreateTournamentFormAsync(Guid shopId, string userId);
+        Task CreateTournamentAsync(CreateTournamentRequest request, string userId);
     }
 }

@@ -15,7 +15,7 @@ namespace BoardGameHub.Core.Services
         public async Task<TournamentDetailsResponse?> DetailsAsync(Guid id, string userId)
         {
             if(id == Guid.Empty)
-    {
+            {
                 return null;
             }
 
@@ -170,6 +170,95 @@ namespace BoardGameHub.Core.Services
                 .ToArrayAsync();
             
             
+            return result;
+        }
+
+        public async Task CreateTournamentAsync(CreateTournamentRequest request, string userId)
+        {
+            var shop = await dbContext.Shop
+                .AsNoTracking()
+                .FirstOrDefaultAsync(s => s.Id == request.ShopId);
+
+            if (shop == null)
+            {
+                throw new ArgumentException("Shop not found.");
+            }
+
+            if (shop.OwnerId != userId)
+            {
+                throw new ArgumentException("You do not own this shop.");
+            }
+
+            if (!shop.ApprovalStatus)
+            {
+                throw new ArgumentException("Shop not found.");
+            }
+
+            var game = await dbContext.Games
+                .AsNoTracking()
+                .FirstOrDefaultAsync(g => g.Id == request.GameId);
+
+            if (game == null)
+            {
+                throw new ArgumentException("The selected game does not exist.");
+            }
+
+            if (request.StartDateAndTime <= DateTime.Now)
+            {
+                throw new ArgumentException("The tournament must start in the future.");
+            }
+
+            if (request.MaxParticipants < game.MinParticipants)
+            {
+                throw new ArgumentException($"This game needs at least {game.MinParticipants} players.");
+            }
+
+            var newTournament = mapper.Map<Tournament>(request);
+            newTournament.CurrentParticipants = 0;
+            newTournament.Status = true;
+
+            await dbContext.Tournament.AddAsync(newTournament);
+            await dbContext.SaveChangesAsync();
+        }
+
+        public async Task<CreateTournamentFormResponse> CreateTournamentFormAsync(Guid shopId, string userId)
+        {
+            var shop = await dbContext.Shop
+                .AsNoTracking()
+                .FirstOrDefaultAsync(s => s.Id == shopId);
+
+            if (shop == null)
+            {
+                throw new ArgumentException("Shop not found.");
+            }
+
+            if (shop.OwnerId != userId)
+            {
+                throw new ArgumentException("You do not own this shop.");
+            }
+
+            if (!shop.ApprovalStatus)
+            {
+                throw new ArgumentException("Shop not found.");
+            }
+
+            var games = await dbContext.Games
+                .AsNoTracking()
+                .OrderBy(g => g.Name)
+                .Select(g => new GameOptionResponse
+                {
+                    Id = g.Id,
+                    Name = g.Name + " (" + g.Category.Name + ")"
+                })
+                .ToListAsync();
+
+            var result = new CreateTournamentFormResponse
+            {
+                ShopId = shop.Id,
+                ShopName = shop.Name,
+                Games = games
+            };
+
             return result;
         }
     }

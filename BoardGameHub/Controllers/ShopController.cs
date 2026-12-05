@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Azure.Core;
 using BoardGameHub.Core.Contracts;
 using BoardGameHub.Core.DTOs.Shop.Request;
 using BoardGameHub.ViewModel.ShopModels;
@@ -41,22 +42,25 @@ namespace BoardGameHub.Controllers
         public async Task<IActionResult> Create([FromForm] CreateShopRequest response)
         {
 
-            if (!ModelState.IsValid)
+            if (ModelState.IsValid)
             {
                 try
                 {
                     var shopFormReques = await shopServices.CrateShopAsync(response, isAdmin, isShop, GetUserId());
                     var newShop = mapper.Map<CreateShop>(shopFormReques);
 
-
+                    return RedirectToAction("Index", "Shop");
                 }
-                catch (ArgumentException ex)
+                catch (Exception ex)
                 {
-                    ModelState.AddModelError(string.Empty, ex.Message);
+                    ModelState.AddModelError(string.Empty, ex.InnerException?.Message ?? ex.Message);
+                    return View(response);
                 }
             }
-
-            return RedirectToAction("Index", "Shop");
+            else
+            {
+                return View(response);
+            }
         }
 
         [HttpPost]
@@ -107,14 +111,18 @@ namespace BoardGameHub.Controllers
                     {
                         return NotFound();
                     }
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (ArgumentException ex) 
                 {
                     ModelState.AddModelError(string.Empty, ex.Message);
+                    return View(model);
                 }
             }
-
-            return RedirectToAction(nameof(Index));
+            else
+            {
+                return View(model);
+            }
         }
 
         [HttpGet]
