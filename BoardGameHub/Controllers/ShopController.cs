@@ -40,23 +40,23 @@ namespace BoardGameHub.Controllers
         [Authorize(Roles = "Admin,Shop")]
         public async Task<IActionResult> Create([FromForm] CreateShopRequest response)
         {
-            try
+
+            if (!ModelState.IsValid)
             {
-                if (!ModelState.IsValid)
+                try
                 {
-                    return View(response);
+                    var shopFormReques = await shopServices.CrateShopAsync(response, isAdmin, isShop, GetUserId());
+                    var newShop = mapper.Map<CreateShop>(shopFormReques);
+
+
                 }
-
-                var shopFormReques = await shopServices.CrateShopAsync(response, isAdmin, isShop, GetUserId());
-                var newShop = mapper.Map<CreateShop>(shopFormReques);
-
-                return RedirectToAction("Index", "Shop");
+                catch (ArgumentException ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                }
             }
-            catch (ArgumentException)
-            {
-                return BadRequest();
-            }
-            
+
+            return RedirectToAction("Index", "Shop");
         }
 
         [HttpPost]
@@ -77,6 +77,7 @@ namespace BoardGameHub.Controllers
         [Authorize(Roles = "Admin,Shop")]
         public async Task<IActionResult> Edit([FromRoute] Guid? id)
         {
+
             try
             {
                 var shopFormReques = await shopServices.EditShopFormAsync(id, GetUserId(), isAdmin);
@@ -95,18 +96,23 @@ namespace BoardGameHub.Controllers
         [Authorize(Roles = "Admin,Shop")]
         public async Task<IActionResult> Edit(EditShop model)
         {
-            if (!ModelState.IsValid)
+            if (ModelState.IsValid)
             {
-                return View(model);
+                try
+                {
+                    var request = mapper.Map<EditShopRequest>(model);
+                    var result = await shopServices.EditShopRequestAsync(request, GetUserId(), isAdmin);
+
+                    if (!result)
+                    {
+                        return NotFound();
+                    }
+                }
+                catch (ArgumentException ex) 
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                }
             }
-
-            var request = mapper.Map<EditShopRequest>(model);
-            var result = await shopServices.EditShopRequestAsync(request, GetUserId(), isAdmin);
-
-            if (!result) 
-            { 
-                return NotFound(); 
-            } 
 
             return RedirectToAction(nameof(Index));
         }

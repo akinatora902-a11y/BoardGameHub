@@ -20,7 +20,7 @@ namespace BoardGameHub.Controllers.Api
             }
             catch (ArgumentException ex)
             {
-                throw new ArgumentException("An error occurred while registering for the tournament.", ex);
+                return BadRequest(new { message = ex.Message });
             }
         }
     }

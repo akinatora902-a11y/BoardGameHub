@@ -31,7 +31,7 @@
                             <th scope="col">Title</th>
                             <th scope="col">Starts</th>
                             <th scope="col">Status</th>
-                            <th scope="col" class="text-end">Game</th>
+                            <th scope="col" class="text-end">Details</th>
                             <th scope="col" class="text-end">Actions</th>
                         </tr>
                     </thead>
@@ -66,14 +66,13 @@
                                 </td>
 
                                 <td class="text-end">
-                                    <a asp-controller="Game"
+                                    <a asp-controller="Tournament"
                                        asp-action="Details"
-                                       asp-route-id="@tournament.GameId"
+                                       asp-route-id="@tournament.Id"
                                        class="btn btn-sm btn-outline-primary">
-                                        View game &rarr;
+                                        View details &rarr;
                                     </a>
                                 </td>
-
                                 <td class="text-end">
                                     @if (tournament.Status)
                                     {
