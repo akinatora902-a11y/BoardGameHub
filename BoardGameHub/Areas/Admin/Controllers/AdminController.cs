@@ -1,10 +1,11 @@
 ﻿using AutoMapper;
+using BoardGameHub.Controllers;
 using BoardGameHub.Core.Contracts;
 using BoardGameHub.ViewModel.Admin;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BoardGameHub.Controllers
+namespace BoardGameHub.Areas.Admin.Controllers
 {
     [Authorize(Roles = "Admin")]
     public class AdminController(IAdminServices adminServices, IMapper mapper) : BaseController

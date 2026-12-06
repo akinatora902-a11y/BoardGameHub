@@ -1,5 +1,6 @@
 using AutoMapper;
 using BoardGameHub.Common;
+using BoardGameHub.Controllers;
 using BoardGameHub.Core.Contracts;
 using BoardGameHub.Core.DTOs.Game.Request;
 using BoardGameHub.ViewModel.GameModels;
@@ -7,7 +8,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace BoardGameHub.Controllers
+namespace BoardGameHub.Areas.Admin.Controllers
 {
     [Authorize(Roles = RoleNames.Admin)]
     public class GameController(IGameServices gameServices, IMapper mapper) : BaseController
