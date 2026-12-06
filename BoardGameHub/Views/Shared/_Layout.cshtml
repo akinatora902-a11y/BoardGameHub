@@ -30,7 +30,7 @@
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Shop" asp-action="Index">Shops</a>
+                                <a class="nav-link text-dark" asp-area="Shop" asp-controller="Shop" asp-action="Index">Shops</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Tournament" asp-action="UserTournaments">My tournaments</a>
@@ -39,7 +39,7 @@
                         @if (User.IsInRole("Admin") || User.IsInRole("Shop"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Shop" asp-action="Create">Add Shop</a>
+                                <a class="nav-link text-dark" asp-area="Shop" asp-controller="Shop" asp-action="Create">Add Shop</a>
                             </li>
                         }
 

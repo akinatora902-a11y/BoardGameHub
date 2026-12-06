@@ -1,12 +1,12 @@
 ﻿using AutoMapper;
-using Azure.Core;
+using BoardGameHub.Controllers;
 using BoardGameHub.Core.Contracts;
 using BoardGameHub.Core.DTOs.Shop.Request;
 using BoardGameHub.ViewModel.ShopModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BoardGameHub.Controllers
+namespace BoardGameHub.Areas.Shop.Controllers
 {
     public class ShopController(IShopServices shopServices, IMapper mapper) : BaseController
     {

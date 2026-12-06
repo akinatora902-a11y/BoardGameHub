@@ -74,7 +74,8 @@
                                 </td>
 
                                 <td class="text-end">
-                                    <a asp-controller="Tournament"
+                                    <a asp-area=""
+                                       asp-controller="Tournament"
                                        asp-action="Details"
                                        asp-route-id="@tournament.Id"
                                        class="btn btn-sm btn-outline-primary">
@@ -85,7 +86,8 @@
                                 @if (isOwner)
                                 {
                                     <td class="text-end">
-                                        <form asp-controller="ShopTournament"
+                                        <form asp-area="Shop"
+                                              asp-controller="ShopTournament"
                                               asp-action="Delete"
                                               asp-route-id="@tournament.Id"
                                               method="post"

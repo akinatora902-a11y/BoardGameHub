@@ -1,13 +1,14 @@
 ﻿using AutoMapper;
 using Azure;
 using Azure.Core;
+using BoardGameHub.Controllers;
 using BoardGameHub.Core.Contracts;
 using BoardGameHub.Core.DTOs.Tournament.Request;
 using BoardGameHub.ViewModel.TournamentModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace BoardGameHub.Controllers
+namespace BoardGameHub.Areas.Shop.Controllers
 {
     public class ShopTournamentController(ITournamentServices shopTournamentServices, IGameServices gameServices, IMapper mapper) : BaseController
     {
