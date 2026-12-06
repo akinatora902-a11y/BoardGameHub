@@ -6,7 +6,7 @@
     ViewData["Title"] = "Details";
 
     var isAdmin = User.IsInRole(RoleNames.Admin);
-    var isOwner = User.IsInRole(RoleNames.Admin)
+    var isOwner = User.IsInRole(RoleNames.Shop)
                   && Model.OwnerId == User.FindFirstValue(ClaimTypes.NameIdentifier);
     ViewData["IsOwner"] = isOwner;
 }
