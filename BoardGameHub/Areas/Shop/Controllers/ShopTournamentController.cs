@@ -1,15 +1,16 @@
 ﻿using AutoMapper;
-using Azure;
-using Azure.Core;
+using BoardGameHub.Common;
 using BoardGameHub.Controllers;
 using BoardGameHub.Core.Contracts;
 using BoardGameHub.Core.DTOs.Tournament.Request;
 using BoardGameHub.ViewModel.TournamentModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace BoardGameHub.Areas.Shop.Controllers
 {
+    [Area("Shop")]
+    [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Shop}")]
     public class ShopTournamentController(ITournamentServices shopTournamentServices, IGameServices gameServices, IMapper mapper) : BaseController
     {
         [HttpGet]

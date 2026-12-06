@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using BoardGameHub.Common;
 using BoardGameHub.Controllers;
 using BoardGameHub.Core.Contracts;
 using BoardGameHub.Core.DTOs.Shop.Request;
@@ -8,9 +9,11 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BoardGameHub.Areas.Shop.Controllers
 {
+    [Area("Shop")]
     public class ShopController(IShopServices shopServices, IMapper mapper) : BaseController
     {
-        [Authorize (Roles = "Admin,User,Shop")]
+
+        [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Shop}, {RoleNames.User}")]
         public async Task<IActionResult> Index()
         {
             var allShopsResponse = await shopServices.ShopIndexAsync();
@@ -20,7 +23,7 @@ namespace BoardGameHub.Areas.Shop.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Admin,Shop")]
+        [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Shop}")]
         public async Task<IActionResult> Create()
         {
             try
@@ -38,7 +41,7 @@ namespace BoardGameHub.Areas.Shop.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin,Shop")]
+        [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Shop}")]
         public async Task<IActionResult> Create([FromForm] CreateShopRequest response)
         {
 
@@ -64,7 +67,7 @@ namespace BoardGameHub.Areas.Shop.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin,Shop")]
+        [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Shop}")]
         public async Task<IActionResult> Delete([FromRoute] Guid? id) 
         {
             var shopForDelete = await shopServices.DeleteShopFormAsync(id, GetUserId(), isAdmin);
@@ -78,7 +81,7 @@ namespace BoardGameHub.Areas.Shop.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Admin,Shop")]
+        [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Shop}")]
         public async Task<IActionResult> Edit([FromRoute] Guid? id)
         {
 
@@ -97,7 +100,7 @@ namespace BoardGameHub.Areas.Shop.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin,Shop")]
+        [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Shop}")]
         public async Task<IActionResult> Edit(EditShop model)
         {
             if (ModelState.IsValid)
@@ -126,7 +129,7 @@ namespace BoardGameHub.Areas.Shop.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Admin,Shop,User")]
+        [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Shop}, {RoleNames.User}")]
         public async Task<IActionResult> Details(Guid? id)
         {
             var shopDetailResponse = await shopServices.DetailAsync(id);

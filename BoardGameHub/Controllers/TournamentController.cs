@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using BoardGameHub.Common;
 using BoardGameHub.Core.Contracts;
 using BoardGameHub.ViewModel.TournamentModels;
 using Microsoft.AspNetCore.Authorization;
@@ -6,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BoardGameHub.Controllers
 {
+    [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Shop},{RoleNames.User}")]
     public class TournamentController(ITournamentServices tournamentServices, IMapper mapper) : BaseController
     {
         [HttpGet]

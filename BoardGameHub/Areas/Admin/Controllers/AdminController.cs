@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BoardGameHub.Areas.Admin.Controllers
 {
+    [Area("Admin")]
     [Authorize(Roles = "Admin")]
     public class AdminController(IAdminServices adminServices, IMapper mapper) : BaseController
     {

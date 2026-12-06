@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace BoardGameHub.Areas.Admin.Controllers
 {
+    [Area("Admin")]
     [Authorize(Roles = RoleNames.Admin)]
     public class GameController(IGameServices gameServices, IMapper mapper) : BaseController
     {
@@ -22,7 +23,6 @@ namespace BoardGameHub.Areas.Admin.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = RoleNames.Admin)]
         public async Task<IActionResult> Create()
         {
             var model = new CreateGame();
@@ -32,7 +32,6 @@ namespace BoardGameHub.Areas.Admin.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = RoleNames.Admin)]
         public async Task<IActionResult> Create(CreateGame model)
         {
             if (ModelState.IsValid)
