@@ -13,7 +13,7 @@
         <h1 class="h3 mb-0 text-uppercase" style="letter-spacing: 0.5px;">@ViewData["Title"]</h1>
     </div>
 
-    @if (isAdmin)
+    @if (User.IsInRole(RoleNames.Admin))
     {
         <a asp-action="Create" class="btn btn-primary px-3">+ Add a game</a>
     }

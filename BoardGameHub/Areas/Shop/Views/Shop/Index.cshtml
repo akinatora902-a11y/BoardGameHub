@@ -1,11 +1,12 @@
-﻿@using BoardGameHub.Core.DTOs.Shop.Request
+﻿@using BoardGameHub.Common
+@using BoardGameHub.Core.DTOs.Shop.Request
 @model IEnumerable<BoardGameHub.ViewModel.ShopModels.ShopIndex>
 
 @{
     ViewData["Title"] = "Stores";
 
-    var isAdmin = User.IsInRole("Admin");
-    var isShop = User.IsInRole("Shop");
+    var isAdmin = User.IsInRole(RoleNames.Admin);
+    var isShop = User.IsInRole(RoleNames.Shop);
     var canAdd = isAdmin || isShop;
 }
 

@@ -78,9 +78,9 @@ namespace BoardGameHub.Extensions
             using var scope = app.Services.CreateScope();
             var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
 
-            await CreateUser(userManager, "main@abv.bg", "Admin");
-            await CreateUser(userManager, "user@abv.bg", "User");
-            await CreateUser(userManager, "shop@abv.bg", "Shop");
+            await CreateUser(userManager, "main@abv.bg", RoleNames.Admin);
+            await CreateUser(userManager, "user@abv.bg", RoleNames.User);
+            await CreateUser(userManager, "shop@abv.bg", RoleNames.Shop);
         }
 
         private static async Task CreateUser(UserManager<IdentityUser> userManager, string email, string role)

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using BoardGameHub.Common;
 using BoardGameHub.Controllers;
 using BoardGameHub.Core.Contracts;
 using BoardGameHub.ViewModel.Admin;
@@ -8,7 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BoardGameHub.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = RoleNames.Admin)]
     public class AdminController(IAdminServices adminServices, IMapper mapper) : BaseController
     {
         [HttpGet]

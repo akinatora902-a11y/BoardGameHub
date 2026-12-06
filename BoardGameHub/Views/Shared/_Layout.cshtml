@@ -1,4 +1,5 @@
-﻿@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+﻿@using BoardGameHub.Common
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,14 +37,14 @@
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Tournament" asp-action="UserTournaments">My tournaments</a>
                             </li>
                         }
-                        @if (User.IsInRole("Admin") || User.IsInRole("Shop"))
+                        @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Shop))
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="Shop" asp-controller="Shop" asp-action="Create">Add Shop</a>
                             </li>
                         }
 
-                        @if (User.IsInRole("Admin"))
+                        @if (User.IsInRole(RoleNames.Admin))
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-dark fw-semibold" asp-area="Admin" asp-controller="Admin" asp-action="Index">Admin</a>

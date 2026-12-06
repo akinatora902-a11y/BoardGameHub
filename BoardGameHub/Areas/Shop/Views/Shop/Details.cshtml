@@ -1,11 +1,12 @@
 ﻿@using System.Security.Claims
+@using BoardGameHub.Common
 @model BoardGameHub.ViewModel.ShopModels.ShopDetail
 
 @{
     ViewData["Title"] = "Details";
 
-    var isAdmin = User.IsInRole("Admin");
-    var isOwner = User.IsInRole("Shop")
+    var isAdmin = User.IsInRole(RoleNames.Admin);
+    var isOwner = User.IsInRole(RoleNames.Admin)
                   && Model.OwnerId == User.FindFirstValue(ClaimTypes.NameIdentifier);
     ViewData["IsOwner"] = isOwner;
 }
