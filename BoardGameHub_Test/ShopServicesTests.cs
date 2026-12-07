@@ -285,5 +285,51 @@ namespace BoardGameHub_Test
 
             Assert.That(result, Is.Null);
         }
+
+        [Test]
+        public async Task ShopIndexPagedAsync_ReturnsAtMostPageSizeItems()
+        {
+            for (var i = 0; i < 5; i++)
+            {
+                await AddShopAsync(dbContext);
+            }
+
+            var result = await service.ShopIndexPagedAsync(1, 2);
+
+            Assert.That(result.Items.Count, Is.EqualTo(2));
+            Assert.That(result.PageSize, Is.EqualTo(2));
+            Assert.That(result.TotalItems, Is.EqualTo((await service.ShopIndexAsync()).Count()));
+        }
+
+        [Test]
+        public async Task ShopIndexPagedAsync_PageBeyondLast_ReturnsLastPage()
+        {
+            await AddShopAsync(dbContext);
+
+            var result = await service.ShopIndexPagedAsync(9999, 2);
+
+            Assert.That(result.Page, Is.EqualTo(result.TotalPages));
+            Assert.That(result.Items, Is.Not.Empty);
+        }
+
+        [Test]
+        public async Task ShopIndexPagedAsync_InvalidPage_ReturnsFirstPage()
+        {
+            await AddShopAsync(dbContext);
+
+            var result = await service.ShopIndexPagedAsync(0, 2);
+
+            Assert.That(result.Page, Is.EqualTo(1));
+        }
+
+        [Test]
+        public async Task ShopIndexPagedAsync_ReturnsOnlyApprovedShops()
+        {
+            var pending = await AddShopAsync(dbContext, approved: false);
+
+            var result = await service.ShopIndexPagedAsync(1, 1000);
+
+            Assert.That(result.Items.Select(s => s.Id), Does.Not.Contain(pending.Id));
+        }
     }
 }

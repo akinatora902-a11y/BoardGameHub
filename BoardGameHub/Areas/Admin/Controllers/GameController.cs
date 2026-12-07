@@ -7,6 +7,7 @@ using BoardGameHub.ViewModel.GameModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using static BoardGameHub.Common.Application.Const.ApplicationConst;
 
 namespace BoardGameHub.Areas.Admin.Controllers
 {
@@ -14,12 +15,18 @@ namespace BoardGameHub.Areas.Admin.Controllers
     [Authorize(Roles = RoleNames.Admin)]
     public class GameController(IGameServices gameServices, IMapper mapper) : BaseController
     {
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int page = 1)
         {
-            var allGamesResponse = await gameServices.GameIndexAsync();
-            var allGamesViewModel = mapper.Map<IEnumerable<GameIndex>>(allGamesResponse);
+            var paged = await gameServices.GameIndexPagedAsync(page, GamesPageSize);
 
-            return View(allGamesViewModel);
+            var model = new GameIndexPage
+            {
+                Games = mapper.Map<IEnumerable<GameIndex>>(paged.Items),
+                Page = paged.Page,
+                TotalPages = paged.TotalPages
+            };
+
+            return View(model);
         }
 
         [HttpGet]

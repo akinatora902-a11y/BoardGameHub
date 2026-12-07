@@ -6,6 +6,7 @@ using BoardGameHub.Core.DTOs.Shop.Request;
 using BoardGameHub.ViewModel.ShopModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using static BoardGameHub.Common.Application.Const.ApplicationConst;
 
 namespace BoardGameHub.Areas.Shop.Controllers
 {
@@ -14,12 +15,18 @@ namespace BoardGameHub.Areas.Shop.Controllers
     {
 
         [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Shop}, {RoleNames.User}")]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int page = 1)
         {
-            var allShopsResponse = await shopServices.ShopIndexAsync();
-            var allShopsViewModel = mapper.Map<IEnumerable<ShopIndex>>(allShopsResponse);
+            var paged = await shopServices.ShopIndexPagedAsync(page, ShopsPageSize);
 
-            return View(allShopsViewModel);
+            var model = new ShopIndexPage
+            {
+                Shops = mapper.Map<IEnumerable<ShopIndex>>(paged.Items),
+                Page = paged.Page,
+                TotalPages = paged.TotalPages
+            };
+
+            return View(model);
         }
 
         [HttpGet]

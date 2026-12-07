@@ -1,4 +1,5 @@
-﻿using BoardGameHub.Core.DTOs.Shop.Request;
+﻿using BoardGameHub.Core.DTOs;
+using BoardGameHub.Core.DTOs.Shop.Request;
 using BoardGameHub.Core.DTOs.Shop.Response;
 using BoardGameHub.Core.Services;
 
@@ -14,5 +15,6 @@ namespace BoardGameHub.Core.Contracts
         Task<bool> EditShopRequestAsync(EditShopRequest request, string userId, bool isAdmin);
         Task <ShopDetailResponse> DetailAsync(Guid? id);
         Task <SearchRequest> SearchAsync (SearchRequest request);
+        Task<PagedResponse<ShopIndexResponse>> ShopIndexPagedAsync(int page, int pageSize);
     }
 }

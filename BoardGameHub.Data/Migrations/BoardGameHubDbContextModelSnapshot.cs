@@ -205,6 +205,214 @@ namespace BoardGameHub.Data.Migrations
                             Description = "Community club that hosts weekly game nights.",
                             Name = "Tabletop Club",
                             Owner = "Georgi Dimitrov"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000004"),
+                            ApprovalStatus = true,
+                            Description = "Relaxed cafe with more than 200 board games to play on the spot.",
+                            Name = "Rolling Dice Cafe",
+                            Owner = "Nikolay Stoyanov"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000005"),
+                            ApprovalStatus = true,
+                            Description = "Card and strategy games store with regular Magic and Catan nights.",
+                            Name = "Castle & Cards",
+                            Owner = "Elena Koleva"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000006"),
+                            ApprovalStatus = true,
+                            Description = "Board games, miniatures and a quiet corner for chess tournaments.",
+                            Name = "Pawn & Pixel",
+                            Owner = "Dimitar Hristov"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000007"),
+                            ApprovalStatus = true,
+                            Description = "Family friendly game space with a big collection of co-op games.",
+                            Name = "The Meeple House",
+                            Owner = "Svetla Ivanova"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000008"),
+                            ApprovalStatus = true,
+                            Description = "Fantasy and role-playing games shop with weekly campaigns.",
+                            Name = "Dragon's Den Games",
+                            Owner = "Plamen Angelov"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000009"),
+                            ApprovalStatus = true,
+                            Description = "Seaside store with party games and tournaments every weekend.",
+                            Name = "Board Game Harbour",
+                            Owner = "Vera Todorova"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000010"),
+                            ApprovalStatus = true,
+                            Description = "Role-playing games, dice and miniatures with a play area in the back.",
+                            Name = "Roll for Initiative",
+                            Owner = "Boyan Petkov"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000011"),
+                            ApprovalStatus = true,
+                            Description = "Everything for Catan fans, with weekly trading and building nights.",
+                            Name = "Settlers' Square",
+                            Owner = "Rositsa Marinova"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000012"),
+                            ApprovalStatus = true,
+                            Description = "Handmade wooden game pieces and a large selection of strategy games.",
+                            Name = "The Wooden Meeple",
+                            Owner = "Kaloyan Iliev"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000013"),
+                            ApprovalStatus = true,
+                            Description = "Chess, checkers and classic two-player games with regular tournaments.",
+                            Name = "Checkmate Corner",
+                            Owner = "Anelia Dobreva"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000014"),
+                            ApprovalStatus = true,
+                            Description = "Euro games, deck builders and a friendly team that teaches new games.",
+                            Name = "Cardboard Kingdom",
+                            Owner = "Hristo Vasilev"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000015"),
+                            ApprovalStatus = true,
+                            Description = "A big open space with long tables, snacks and over 300 games to try.",
+                            Name = "Game Night Garage",
+                            Owner = "Tsvetelina Nikolova"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000016"),
+                            ApprovalStatus = true,
+                            Description = "Fantasy miniatures, paints and war games for beginners and veterans.",
+                            Name = "Orc & Elf Hobby Shop",
+                            Owner = "Stefan Kirilov"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000017"),
+                            ApprovalStatus = true,
+                            Description = "Family games, jigsaw puzzles and cooperative games for all ages.",
+                            Name = "Puzzle & Play",
+                            Owner = "Mihaela Yordanova"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000018"),
+                            ApprovalStatus = true,
+                            Description = "Basement club for tabletop role-playing campaigns and one-shot nights.",
+                            Name = "Dungeon Master's Cellar",
+                            Owner = "Radoslav Ganev"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000019"),
+                            ApprovalStatus = true,
+                            Description = "Cozy lounge with party games, drinks and themed game evenings.",
+                            Name = "Lucky Dice Lounge",
+                            Owner = "Desislava Stoeva"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000020"),
+                            ApprovalStatus = true,
+                            Description = "Heavy strategy and war games with a library you can borrow from.",
+                            Name = "Strategy Station",
+                            Owner = "Vladimir Tsonev"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000021"),
+                            ApprovalStatus = true,
+                            Description = "Coffee shop where you can play any game from the shelf for free.",
+                            Name = "Meeples & Mugs",
+                            Owner = "Gergana Paneva"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000022"),
+                            ApprovalStatus = true,
+                            Description = "Quiet shop with classic and abstract games, plus a reading corner.",
+                            Name = "The Rook & Raven",
+                            Owner = "Aleksandar Mitev"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000023"),
+                            ApprovalStatus = true,
+                            Description = "Tavern-style place with medieval decor and fantasy board games.",
+                            Name = "Tabletop Tavern",
+                            Owner = "Yoana Slavova"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000024"),
+                            ApprovalStatus = true,
+                            Description = "Specialized dice and accessories shop with a small playing area.",
+                            Name = "Dice Tower",
+                            Owner = "Ivaylo Zhelev"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000025"),
+                            ApprovalStatus = true,
+                            Description = "Games for children and parents, with weekend workshops for kids.",
+                            Name = "Family Game Hub",
+                            Owner = "Silvia Angelova"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000026"),
+                            ApprovalStatus = true,
+                            Description = "Competitive card games and tournaments held every Friday evening.",
+                            Name = "Black Pawn Games",
+                            Owner = "Todor Rusev"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000027"),
+                            ApprovalStatus = false,
+                            Description = "New shop planning a launch event with crafting and adventure games.",
+                            Name = "Quest & Craft",
+                            Owner = "Petya Hadzhieva"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000028"),
+                            ApprovalStatus = false,
+                            Description = "Space-themed games and a planetarium-style play room, opening soon.",
+                            Name = "Starlight Board Games",
+                            Owner = "Emil Borisov"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0000000-0000-0000-0000-000000000029"),
+                            ApprovalStatus = true,
+                            Description = "Neighborhood club with a well-loved collection and monthly game jams.",
+                            Name = "The Last Meeple",
+                            Owner = "Nadezhda Kostova"
                         });
                 });
 

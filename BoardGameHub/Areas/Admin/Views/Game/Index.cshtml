@@ -1,47 +1,54 @@
 @using BoardGameHub.Common
-@model IEnumerable<BoardGameHub.ViewModel.GameModels.GameIndex>
+@model BoardGameHub.ViewModel.GameModels.GameIndexPage
 
 @{
     ViewData["Title"] = "Games";
     var isAdmin = User.IsInRole(RoleNames.Admin);
 }
 
-<div class="d-flex justify-content-between align-items-center mb-4 pb-2"
-     style="border-bottom: 2px solid rgba(124, 58, 237, 0.45);">
-    <div class="d-flex align-items-center">
-        <span class="tournaments-title-accent"></span>
-        <h1 class="h3 mb-0 text-uppercase" style="letter-spacing: 0.5px;">@ViewData["Title"]</h1>
+<div class="page-with-pager">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2"
+         style="border-bottom: 2px solid rgba(124, 58, 237, 0.45);">
+        <div class="d-flex align-items-center">
+            <span class="tournaments-title-accent"></span>
+            <h1 class="h3 mb-0 text-uppercase" style="letter-spacing: 0.5px;">@ViewData["Title"]</h1>
+        </div>
+
+        @if (isAdmin)
+        {
+            <a asp-action="Create" class="btn btn-primary px-3">+ Add a game</a>
+        }
     </div>
 
-    @if (User.IsInRole(RoleNames.Admin))
-    {
-        <a asp-action="Create" class="btn btn-primary px-3">+ Add a game</a>
-    }
-</div>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
 
-<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @if (!Model.Games.Any())
+        {
+            <div class="col-12">
+                <div class="alert alert-info mb-0">No games have been added yet.</div>
+            </div>
+        }
 
-    @if (!Model.Any())
-    {
-        <div class="col-12">
-            <div class="alert alert-info mb-0">No games have been added yet.</div>
-        </div>
-    }
+        @foreach (var game in Model.Games)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column p-4">
+                        <h5 class="card-title mb-2" style="font-size: 1.15rem;">@game.Name</h5>
 
-    @foreach (var game in Model)
-    {
-        <div class="col">
-            <div class="card h-100">
-                <div class="card-body d-flex flex-column p-4">
-                    <h5 class="card-title mb-2" style="font-size: 1.15rem;">@game.Name</h5>
+                        <span class="badge bg-secondary align-self-start mb-3">@game.CategoryName</span>
 
-                    <span class="badge bg-secondary align-self-start mb-3">@game.CategoryName</span>
-
-                    <p class="mb-0 mt-auto text-muted">
-                        @(game.MinParticipants)&ndash;@(game.MaxParticipants) players
-                    </p>
+                        <p class="mb-0 mt-auto text-muted">
+                            @(game.MinParticipants)&ndash;@(game.MaxParticipants) players
+                        </p>
+                    </div>
                 </div>
             </div>
-        </div>
-    }
+        }
+    </div>
+    <div class="pager-container">
+        <partial name="Pager" model="Model" />
+    </div>
+
 </div>

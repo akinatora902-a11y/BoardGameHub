@@ -45,6 +45,18 @@
         const nameInput = document.getElementById('Name');
         const name = nameInput ? nameInput.value.trim() : '';
 
+        // Празно търсене: връщаме обикновения страницан списък
+        if (name === '') {
+            window.location.href = window.location.pathname;
+            return;
+        }
+
+        // При резултати от търсене пейджърът не трябва да се вижда
+        const pager = document.getElementById('pager');
+        if (pager) {
+            pager.classList.add('d-none');
+        }
+
         try {
             const response = await fetch(`${form.action}?Name=${encodeURIComponent(name)}`);
 

@@ -123,5 +123,30 @@ namespace BoardGameHub_Test
 
             Assert.That(ex!.Message, Is.EqualTo("The selected category does not exist."));
         }
+
+        [Test]
+        public async Task GameIndexPagedAsync_ReturnsAtMostPageSizeItems()
+        {
+            for (var i = 0; i < 4; i++)
+            {
+                await AddGameAsync(dbContext);
+            }
+
+            var result = await service.GameIndexPagedAsync(1, 3);
+
+            Assert.That(result.Items.Count, Is.EqualTo(3));
+            Assert.That(result.TotalPages, Is.GreaterThan(1));
+        }
+
+        [Test]
+        public async Task GameIndexPagedAsync_ReturnsGamesOrderedByName()
+        {
+            var second = await AddGameAsync(dbContext, name: "zz Second Game");
+            var first = await AddGameAsync(dbContext, name: "zz First Game");
+
+            var ids = (await service.GameIndexPagedAsync(1, 1000)).Items.Select(g => g.Id).ToList();
+
+            Assert.That(ids.IndexOf(first.Id), Is.LessThan(ids.IndexOf(second.Id)));
+        }
     }
 }

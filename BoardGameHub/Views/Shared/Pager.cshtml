@@ -1,0 +1,45 @@
+﻿@model BoardGameHub.ViewModel.PaginationViewModel
+
+@if (Model.TotalPages > 1)
+{
+    var start = Math.Max(1, Model.Page - 2);
+    var end = Math.Min(Model.TotalPages, Model.Page + 2);
+
+    <nav id="pager" aria-label="Pagination" class="mt-4">
+        <ul class="pagination justify-content-center flex-wrap mb-2">
+            <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="1" aria-label="First">&laquo;</a>
+            </li>
+            <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)" aria-label="Previous">&lsaquo;</a>
+            </li>
+
+            @if (start > 1)
+            {
+                <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+            }
+
+            @for (var i = start; i <= end; i++)
+            {
+                <li class="page-item @(i == Model.Page ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@i">@i</a>
+                </li>
+            }
+
+            @if (end < Model.TotalPages)
+            {
+                <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+            }
+
+            <li class="page-item @(Model.Page == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)" aria-label="Next">&rsaquo;</a>
+            </li>
+            <li class="page-item @(Model.Page == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@Model.TotalPages" aria-label="Last">&raquo;</a>
+            </li>
+        </ul>
+
+        <p class="text-center small mb-0">Page @Model.Page of @Model.TotalPages</p>
+    </nav>
+}
+

@@ -9,5 +9,7 @@
         public const int shopOwnerMaxLen = 100;
         public const int TournamentTitleMaxLen = 100;
         public const int TournamentDescriptionMaxLen = 1000;
+        public const int ShopsPageSize = 12;
+        public const int GamesPageSize = 9;
     }
 }

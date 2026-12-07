@@ -389,7 +389,6 @@ input[type="time"] {
     }
 
 
-/* 404 page only (no global overflow lock, no global reset) */
 html:has(.fullscreen-404),
 html:has(.fullscreen-404) body {
     height: 100%;
@@ -452,4 +451,86 @@ html:has(.fullscreen-404) body {
 .alert .alert-link {
     color: inherit;
     text-decoration: underline;
+}
+
+.pager-container {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 80px;
+    z-index: 10;
+    text-align: center;
+    pointer-events: none; 
+}
+
+    .pager-container #pager {
+        pointer-events: auto; 
+    }
+
+#pager {
+    padding-top: 0;
+}
+
+.cards-area,
+.cards-area-games {
+    padding-bottom: 130px;
+}
+
+#pager .pagination {
+    gap: 6px;
+    margin-bottom: 0.5rem;
+    justify-content: center;
+}
+
+#pager .page-link {
+    background-color: var(--bgh-bg-surface);
+    color: #ffffff;
+    border: 1px solid var(--bgh-purple-border-strong);
+    border-radius: var(--bgh-radius-sm) !important;
+    min-width: 38px;
+    text-align: center;
+    font-weight: 500;
+    transition: var(--bgh-transition);
+}
+
+    #pager .page-link:hover {
+        background-color: var(--bgh-purple-soft-bg);
+        border-color: var(--bgh-purple);
+        color: var(--bgh-purple-bright);
+        box-shadow: 0 0 10px var(--bgh-purple-glow);
+    }
+
+    #pager .page-link:focus {
+        box-shadow: 0 0 0 0.2rem rgba(124, 58, 237, 0.3);
+    }
+
+#pager .page-item.active .page-link {
+    background: linear-gradient(135deg, #9333ea, #6d28d9);
+    border-color: #a855f7;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(168, 85, 247, 0.55);
+}
+
+#pager .page-item.disabled .page-link {
+    background-color: var(--bgh-bg-primary);
+    border-color: rgba(124, 58, 237, 0.18);
+    color: rgba(255, 255, 255, 0.35);
+}
+
+#pager .text-muted,
+#pager small,
+#pager .pager-info {
+    color: var(--bgh-purple-bright) !important;
+    font-size: 0.85rem;
+    letter-spacing: 0.4px;
+}
+
+.pager-container #pager {
+    display: inline-block;
+    padding: 0.6rem 1rem 0.4rem;
+    background-color: rgba(20, 21, 25, 0.92);
+    border: 1px solid var(--bgh-purple-border);
+    border-radius: var(--bgh-radius-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(124, 58, 237, 0.15);
+    backdrop-filter: blur(4px);
 }

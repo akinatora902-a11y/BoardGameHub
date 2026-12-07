@@ -3,8 +3,10 @@ using AutoMapper.QueryableExtensions;
 using Azure.Core;
 using BoardGameHub.Common.Entity.Const;
 using BoardGameHub.Core.Contracts;
+using BoardGameHub.Core.DTOs;
 using BoardGameHub.Core.DTOs.Shop.Request;
 using BoardGameHub.Core.DTOs.Shop.Response;
+using BoardGameHub.Core.Extensions;
 using BoardGameHub.Data;
 using BoardGameHub.Data.Models;
 using Microsoft.EntityFrameworkCore;
@@ -196,6 +198,18 @@ namespace BoardGameHub.Core.Services
                 .ToArrayAsync();
 
             return allShops;
+        }
+
+        public async Task<PagedResponse<ShopIndexResponse>> ShopIndexPagedAsync(int page, int pageSize)
+        {
+            var result = await dbContext.Shop
+                .AsNoTracking()
+                .Where(s => s.ApprovalStatus)
+                .OrderBy(s => s.Name)
+                .ProjectTo<ShopIndexResponse>(mapper.ConfigurationProvider)
+                .ToPagedAsync(page, pageSize);
+
+            return result;
         }
     }
 }

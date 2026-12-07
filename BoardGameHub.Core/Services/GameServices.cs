@@ -1,8 +1,10 @@
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
 using BoardGameHub.Core.Contracts;
+using BoardGameHub.Core.DTOs;
 using BoardGameHub.Core.DTOs.Game.Request;
 using BoardGameHub.Core.DTOs.Game.Response;
+using BoardGameHub.Core.Extensions;
 using BoardGameHub.Data;
 using BoardGameHub.Data.Models;
 using Microsoft.EntityFrameworkCore;
@@ -67,6 +69,17 @@ namespace BoardGameHub.Core.Services
 
             await dbContext.Games.AddAsync(newGame);
             await dbContext.SaveChangesAsync();
+        }
+
+        public async Task<PagedResponse<GameIndexResponse>> GameIndexPagedAsync(int page, int pageSize)
+        {
+            var result = await dbContext.Games
+                .AsNoTracking()
+                .OrderBy(g => g.Name)
+                .ProjectTo<GameIndexResponse>(mapper.ConfigurationProvider)
+                .ToPagedAsync(page, pageSize);
+
+            return result;
         }
     }
 }
