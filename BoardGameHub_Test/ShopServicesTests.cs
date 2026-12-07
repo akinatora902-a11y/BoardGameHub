@@ -271,19 +271,41 @@ namespace BoardGameHub_Test
         {
             var shop = await AddShopAsync(dbContext, name: "Unique Searchable Shop Xyz");
 
-            var result = await service.SearchAsync(new SearchRequest { Name = "Searchable Shop Xyz" });
+            var result = (await service.SearchAsync(new SearchRequest { Name = "Searchable Shop Xyz" })).ToList();
 
-            Assert.That(result, Is.Not.Null);
-            Assert.That(result.Id, Is.EqualTo(shop.Id));
-            Assert.That(result.Name, Is.EqualTo(shop.Name));
+            Assert.That(result.Count, Is.EqualTo(1));
+            Assert.That(result[0].Id, Is.EqualTo(shop.Id));
         }
 
         [Test]
-        public async Task SearchAsync_NoMatch_ReturnsNull()
+        public async Task SearchAsync_NoMatch_ReturnsEmpty()
         {
             var result = await service.SearchAsync(new SearchRequest { Name = "No Such Shop " + Guid.NewGuid() });
 
-            Assert.That(result, Is.Null);
+            Assert.That(result, Is.Empty);
+        }
+
+        [Test]
+        public async Task SearchAsync_ReturnsAllMatchingShops()
+        {
+            var key = Guid.NewGuid().ToString("N");
+            await AddShopAsync(dbContext, name: "A " + key);
+            await AddShopAsync(dbContext, name: "B " + key);
+
+            var result = await service.SearchAsync(new SearchRequest { Name = key });
+
+            Assert.That(result.Count(), Is.EqualTo(2));
+        }
+
+        [Test]
+        public async Task SearchAsync_ExcludesUnapprovedShops()
+        {
+            var key = Guid.NewGuid().ToString("N");
+            await AddShopAsync(dbContext, name: "Hidden " + key, approved: false);
+
+            var result = await service.SearchAsync(new SearchRequest { Name = key });
+
+            Assert.That(result, Is.Empty);
         }
 
         [Test]
@@ -330,6 +352,14 @@ namespace BoardGameHub_Test
             var result = await service.ShopIndexPagedAsync(1, 1000);
 
             Assert.That(result.Items.Select(s => s.Id), Does.Not.Contain(pending.Id));
+        }
+
+        [Test]
+        public async Task DetailAsync_UnknownId_ReturnsNull()
+        {
+            var result = await service.DetailAsync(Guid.NewGuid());
+
+            Assert.That(result, Is.Null);
         }
     }
 }

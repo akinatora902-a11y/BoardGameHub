@@ -14,7 +14,7 @@ namespace BoardGameHub.Core.Contracts
         Task<EditShopResponse> EditShopFormAsync(Guid? id, string userId, bool isAdmin); 
         Task<bool> EditShopRequestAsync(EditShopRequest request, string userId, bool isAdmin);
         Task <ShopDetailResponse> DetailAsync(Guid? id);
-        Task <SearchRequest> SearchAsync (SearchRequest request);
+        Task<IEnumerable<SearchRequest>> SearchAsync(SearchRequest request);
         Task<PagedResponse<ShopIndexResponse>> ShopIndexPagedAsync(int page, int pageSize);
     }
 }

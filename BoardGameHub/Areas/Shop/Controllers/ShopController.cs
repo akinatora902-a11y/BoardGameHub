@@ -142,7 +142,11 @@ namespace BoardGameHub.Areas.Shop.Controllers
             var shopDetailResponse = await shopServices.DetailAsync(id);
             var shopDetail = mapper.Map<ShopDetail>(shopDetailResponse);
 
-            
+            if (shopDetailResponse == null)
+            {
+                return NotFound();
+            }
+
             return View(shopDetail);
         }
     }

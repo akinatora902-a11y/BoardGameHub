@@ -115,6 +115,11 @@ namespace BoardGameHub.Core.Services
                 .ProjectTo<ShopDetailResponse>(mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
 
+            if (shop == null)
+            {
+                return null;
+            }
+
             shop.Tournaments = (await tournamentServices.TournamentsIndexAsync(id.Value))
                 .ToList();
             return shop;
@@ -172,10 +177,11 @@ namespace BoardGameHub.Core.Services
 
             return true;
         }
-        public async Task<SearchRequest> SearchAsync(SearchRequest request)
+        public async Task<IEnumerable<SearchRequest>> SearchAsync(SearchRequest request)
         {
             var search = dbContext.Shop
-                .AsNoTracking();
+                .AsNoTracking()
+                .Where(s => s.ApprovalStatus);
 
             if (!string.IsNullOrWhiteSpace(request.Name))
             {
@@ -184,8 +190,9 @@ namespace BoardGameHub.Core.Services
             }
 
             var searchShop = await search
+                .OrderBy(s => s.Name)
                 .ProjectTo<SearchRequest>(mapper.ConfigurationProvider)
-                .FirstOrDefaultAsync();
+                .ToListAsync();
 
             return searchShop;
         }
