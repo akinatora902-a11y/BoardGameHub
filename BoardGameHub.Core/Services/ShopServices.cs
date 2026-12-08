@@ -1,7 +1,5 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using Azure.Core;
-using BoardGameHub.Common.Entity.Const;
 using BoardGameHub.Core.Contracts;
 using BoardGameHub.Core.DTOs;
 using BoardGameHub.Core.DTOs.Shop.Request;
@@ -10,7 +8,6 @@ using BoardGameHub.Core.Extensions;
 using BoardGameHub.Data;
 using BoardGameHub.Data.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace BoardGameHub.Core.Services
 {
@@ -61,7 +58,9 @@ namespace BoardGameHub.Core.Services
             {
                 throw new ArgumentException("Only Admin or Shop users can access the shop creation form.");
             }
-            var shopForm = new CreateShopRequest();
+            var shopForm =  new CreateShopRequest();
+
+            await Task.CompletedTask;
 
             return shopForm;
         }
@@ -206,7 +205,6 @@ namespace BoardGameHub.Core.Services
 
             return allShops;
         }
-
         public async Task<PagedResponse<ShopIndexResponse>> ShopIndexPagedAsync(int page, int pageSize)
         {
             var result = await dbContext.Shop
