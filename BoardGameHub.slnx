@@ -2,6 +2,7 @@
   <Project Path="BoardGameHub.Common/BoardGameHub.Common.csproj" />
   <Project Path="BoardGameHub.Core/BoardGameHub.Core.csproj" />
   <Project Path="BoardGameHub.Data/BoardGameHub.Data.csproj" />
+  <Project Path="BoardGameHub.IntegrationTests/BoardGameHub.IntegrationTests.csproj" Id="6347b7c2-ae25-4c50-b8cd-b738f42ef29d" />
   <Project Path="BoardGameHub/BoardGameHub.csproj" />
   <Project Path="BoardGameHub_Test/BoardGameHub_Test.csproj" Id="c60f08ef-ff7b-4ba5-ad80-71644d338e8e" />
 </Solution>
