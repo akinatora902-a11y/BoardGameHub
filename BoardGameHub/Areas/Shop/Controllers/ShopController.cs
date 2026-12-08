@@ -103,7 +103,11 @@ namespace BoardGameHub.Areas.Shop.Controllers
             {
                 return BadRequest();
             }
-           
+            catch (UnauthorizedAccessException)
+            {
+                return Forbid();
+            }
+
         }
 
         [HttpPost]
@@ -127,6 +131,10 @@ namespace BoardGameHub.Areas.Shop.Controllers
                 {
                     ModelState.AddModelError(string.Empty, ex.Message);
                     return View(model);
+                }
+                catch (UnauthorizedAccessException)
+                {
+                    return Forbid();
                 }
             }
             else
